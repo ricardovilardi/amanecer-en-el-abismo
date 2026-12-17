@@ -139,13 +139,15 @@ textarea{min-height:160px;resize:vertical}
  #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:18}
  #scrim.on{opacity:1;pointer-events:auto}
 }
-/* mobile v2 (Dec 17): MENU button (Figma 25:285), no cover card on subpages, content 12px from edges / 8px inside, 2-up chapter links */
+/* mobile v3 (Dec 17): square MENU/CERRAR button (Figma 26:299 / 26:303) top right 20px from the edges, menu opens full width,
+   no cover card on subpages, content 20px from edges / 12px inside, 2-up chapter links */
 @media (max-width:760px){
- #fab{top:14px;left:14px;width:44px;height:44px;background:none}
- #fab img{display:block;width:32px;height:32px;box-shadow:0 2px 10px #0000004d;border-radius:50%}
- .wrap{margin-left:12px;width:calc(100% - 24px)}.hero{padding-left:8px;padding-right:8px}
- .col{width:100%}.art{padding:0 8px 24px}.art .pic{width:calc(100% + 16px);margin:0 -8px 20px}.art:not(:has(.pic)){padding-top:16px}
- body:not([data-page=inicio]) #nav:not(.open){visibility:hidden}body:not([data-page=inicio]) .hero{padding-top:76px}
+ #fab{top:20px;right:20px;left:auto;width:48px;height:48px;padding:0;border-radius:0;background:none;z-index:30}
+ #fab img{display:block;width:48px;height:48px}#fab .mc,#fab[aria-expanded=true] .mo{display:none}#fab[aria-expanded=true] .mc{display:block}
+ #nav.open,#nav.open::before,#nav.open .stage,#nav.open .cliff{width:100vw}
+ .wrap{margin-left:20px;width:calc(100% - 40px)}.hero{padding-left:12px;padding-right:12px}
+ .col{width:100%}.art{padding:0 12px 24px}.art .pic{width:calc(100% + 24px);margin:0 -12px 20px}.art:not(:has(.pic)){padding-top:20px}
+ body:not([data-page=inicio]) #nav:not(.open){visibility:hidden}body:not([data-page=inicio]) .hero{padding-top:88px}
  .card .pic{width:100%;margin:0}
  .pager{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}.pager .nx{grid-column:2}.pager a{padding:12px;min-width:0}
  .pager b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -156,7 +158,7 @@ textarea{min-height:160px;resize:vertical}
 <body>
 <div class="band" id="band" aria-hidden="true"></div>
 <div id="scrim" aria-hidden="true"></div>
-<button id="fab" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><img src="art/mobile-menu.svg" width="32" height="32" alt=""></button>
+<button id="fab" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><img class="mo" src="art/menu-open.svg" width="48" height="48" alt=""><img class="mc" src="art/menu-close.svg" width="48" height="48" alt=""></button>
 
 <nav id="nav" aria-label="Principal">
  <div class="stage">
@@ -182,7 +184,7 @@ textarea{min-height:160px;resize:vertical}
 const $=i=>document.getElementById(i),nav=$('nav'),menu=$('menu'),view=$('view'),ttl=$('ttl'),kick=$('kick'),fab=$('fab'),scrim=$('scrim'),book=$('book');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
-const BOOK='https://bit.ly/amanecerenelabismo';
+const BOOK='https://www.amazon.es/dp/B08S47MXLJ';
 const HERO='Una historia de resiliencia narrada en primera persona desde prisión.';
 const mobile=()=>matchMedia('(max-width:760px)').matches;
 let C=null,S=[],relOpen=false,cur='inicio';
@@ -240,20 +242,20 @@ function fitBand(){const b=$('band'),hb=document.querySelector('.hero').getBound
 function setOpen(o,kb){
  if(!mobile())return;
  nav.classList.toggle('open',o);scrim.classList.toggle('on',o);
- fab.setAttribute('aria-expanded',o);book.setAttribute('aria-expanded',o);
+ fab.setAttribute('aria-expanded',o);fab.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');book.setAttribute('aria-expanded',o);
  document.body.style.overflow=o?'hidden':'';
  if(o){nav.scrollTop=0;if(kb)setTimeout(()=>menu.querySelector('a')?.focus(),80)}
  onScroll();
 }
 book.addEventListener('click',e=>{if(!mobile())return;if(!nav.classList.contains('open')){e.preventDefault();setOpen(true,e.detail===0)}else setOpen(false)});
-fab.addEventListener('click',e=>setOpen(true,e.detail===0));
+fab.addEventListener('click',e=>setOpen(!nav.classList.contains('open'),e.detail===0));
 scrim.addEventListener('click',()=>setOpen(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);fab.focus()}});
 menu.addEventListener('click',e=>{
  if(e.target.closest('#relb')){relOpen=!relOpen;$('sub').classList.toggle('open',relOpen);$('relb').setAttribute('aria-expanded',relOpen);return}
  if(e.target.closest('a'))setOpen(false);
 });
-function onScroll(){fab.classList.toggle('on',mobile()&&(cur!=='inicio'||scrollY>260)&&!nav.classList.contains('open'))}
+function onScroll(){fab.classList.toggle('on',mobile())}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{if(!mobile())setOpen(false);onScroll();fitBand()});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
