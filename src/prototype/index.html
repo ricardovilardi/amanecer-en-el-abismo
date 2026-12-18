@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amanecer en el abismo: prototipo de navegación</title>
+<meta name="claude:search" content="Website prototype for a story archive: a red textured header, a book-cover card with a cliff logo whose black rock continues down the left side as the navigation, and a grid of illustrated story cards. Visitors read 71 stories, a bio, a legal article and a contact form; on phones the cover card opens the cliff menu over 95% of the screen. Editorial blog redesign, side navigation mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#e53c3c;--ink:#000;--grey:#e6e6e6;--card:#f7f7f7;--mute:#737373;--text:#1d1d1d;
+--serif:'Instrument Serif',Georgia,serif;--sans:Inter,system-ui,sans-serif;--band:400px;--col:360px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--grey);color:var(--text);font:17px/1.7 var(--sans);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
+img{display:block}
+
+/* band */
+.band{position:absolute;top:0;left:0;right:0;height:var(--band);background:var(--red);z-index:0}
+.band::after{content:"";position:absolute;inset:0;background:url(art/texture.jpg) 0 0/222px 222px;opacity:.2;mix-blend-mode:multiply}
+
+/* nav column */
+#nav{position:fixed;top:0;left:0;width:var(--col);height:100vh;height:100dvh;overflow:hidden;z-index:20}
+.stage{position:relative;width:360px;height:1468px}
+.cliff{position:absolute;left:-1px;top:84px;width:360px;height:1384px}
+.book{position:absolute;left:33px;top:0;width:300px;height:400px;background:var(--red);border:1.778px solid #000;overflow:clip;display:block}
+.book img{position:absolute;max-width:none}
+.book .bc{top:21.25%;right:13.33%;bottom:-92.25%;left:-50.67%;width:auto;height:auto}
+.book .bs{left:-28.33%;right:-19.67%;top:calc(50% - 2.67px);transform:translateY(-50%);aspect-ratio:1;width:148%;mix-blend-mode:soft-light;opacity:.4;pointer-events:none}
+.book .bn{top:52.5%;right:29.55%;bottom:40.97%;left:42.33%;width:auto;height:auto}
+.book .bd{top:84.5%;right:5%;bottom:6.25%;left:82.67%;width:auto;height:auto}
+.menu{position:absolute;left:100px;top:291px;width:172px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.menu>li>a,.menu>li>button{display:flex;align-items:center;gap:8px;width:100%;min-height:31px;background:none;border:0;padding:0;text-align:left;cursor:pointer;
+ font:24px/1.3 var(--serif);color:var(--red);text-decoration:none;transition:color .15s}
+.menu>li>a:hover,.menu>li>button:hover,.menu [aria-current=page]{color:var(--card)}
+.menu .ext{font:13px var(--sans);opacity:.7}
+.menu .chev{font:14px var(--sans);transition:transform .2s;margin-left:2px}
+.menu button[aria-expanded=true] .chev{transform:rotate(180deg)}
+.sub{position:relative;display:none;list-style:none;margin:4px 0 8px;padding:0 0 0 12px;border-left:1px solid rgba(229,60,60,.5);max-height:min(44vh,420px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.sub.open{display:block}
+.sub a{display:block;padding:5px 0;font:16px/1.25 var(--serif);color:#cfcfcf;text-decoration:none}
+.sub a small{font:500 10px var(--sans);color:#8a8a8a;margin-right:6px}
+.sub a:hover,.sub a[aria-current=page]{color:#fff}
+.sub .all{font:500 13px var(--sans);color:var(--red);padding-bottom:8px}
+#fab,#scrim{display:none}
+
+/* main */
+main{position:relative;z-index:1;margin-left:var(--col);min-height:100vh}
+.wrap{margin-left:29px;width:min(857px,100% - 58px)}
+.hero{padding-top:140px}
+.hero p.k{margin:0 0 12px;font:500 12px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.hero h1{margin:0;font:italic 400 clamp(44px,4.6vw,64px)/1.1 var(--serif);color:#000;max-width:857px;padding-bottom:40px}
+.col{width:min(700px,100%);margin:47px auto 96px}
+.hero h1{padding-bottom:0}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 60px}
+.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;border-radius:0 0 12px 12px;box-shadow:0 12px 48px #0000001f;
+ background:linear-gradient(180deg,#f7f7f700 54.651%,var(--card) 72.246%);transition:transform .2s ease-out,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 56px #00000029}
+.pic{width:calc(100% + 14px);margin:0 -7px;height:188px;border-radius:8px;overflow:hidden;background:var(--red)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.meta{display:flex;flex-direction:column;gap:4px;padding:0 16px 16px}
+.meta small{font:500 10px/normal var(--sans);color:var(--mute);text-transform:uppercase}
+.meta b{font:italic 400 24px/1.1 var(--serif);color:#000}
+.year{font:italic 400 40px/1 var(--serif);margin:64px 0 24px;color:#000}
+.year:first-child{margin-top:0}
+.more{display:flex;justify-content:center;margin-top:56px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:#000;color:var(--card);border:0;border-radius:999px;
+ font:500 15px var(--sans);text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--red)}
+
+/* article */
+.art{background:var(--card);border-radius:12px;box-shadow:0 12px 48px #0000001f;padding:0 48px 48px}
+.art .pic{width:calc(100% + 96px);margin:0 -48px 40px;height:auto;aspect-ratio:16/9;border-radius:12px 12px 0 0}
+.art:not(:has(.pic)){padding-top:48px}
+.body p,.body li{max-width:64ch}
+.body>:first-child{margin-top:0}
+.body h3{font:italic 400 30px/1.15 var(--serif);color:#000;margin:40px 0 12px}
+.body blockquote{margin:32px 0;padding:0 0 0 20px;border-left:3px solid var(--red);font:italic 400 24px/1.3 var(--serif);color:#000}
+.body blockquote p{margin:0 0 8px}
+.body figure{margin:32px 0}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.body a{color:#b32626;text-decoration-thickness:1px;text-underline-offset:3px}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
+.pager a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;background:var(--card);border-radius:12px;text-decoration:none;box-shadow:0 12px 48px #00000014}
+.pager a:hover{box-shadow:0 12px 48px #00000029}
+.pager small{font:500 10px var(--sans);color:var(--mute);text-transform:uppercase}
+.pager b{font:italic 400 22px/1.15 var(--serif);color:#000}
+.pager .nx{text-align:right;grid-column:2}
+form{display:grid;gap:20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font:500 14px var(--sans);color:#000}
+input,textarea{font:16px var(--sans);padding:12px 14px;border:1px solid #c9c9c9;border-radius:8px;background:#fff;min-height:48px;color:#000}
+textarea{min-height:160px;resize:vertical}
+#fmsg{font-size:15px}
+.note{font:13px var(--sans);color:var(--mute);margin-top:32px}
+.load{height:258px;border-radius:12px;background:linear-gradient(90deg,#ececec,#f5f5f5,#ececec);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+@media (max-width:1100px){.grid{gap:40px 32px}}
+
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+ :root{--band:494px}
+ main{margin-left:0}
+ .wrap{margin-left:33px;width:calc(100% - 66px)}
+ .hero{padding-top:289px}
+ .hero h1{font-size:40px;padding-bottom:28px}
+ .col{width:min(300px,100%);margin:56px auto 72px}
+ .band{height:494px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .pic{width:calc(100% + 34px);margin:0 -17px}
+ .art{padding:0 20px 32px}
+ .art .pic{width:calc(100% + 40px);margin:0 -20px 28px}
+ .art:not(:has(.pic)){padding-top:28px}
+ .body h3{font-size:26px}.body blockquote{font-size:21px}
+ .two,.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1}
+ /* closed: only the cover card, at 2/3 scale, scrolling with the page */
+ #nav{position:absolute;height:400px;width:360px;transform:scale(.6667);transform-origin:0 0;clip-path:inset(0 27px 0 33px);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),clip-path .32s cubic-bezier(.2,.8,.2,1)}
+ #nav .cliff,#nav .menu{visibility:hidden}
+ #nav.open{position:fixed;width:95vw;height:100dvh;transform:none;clip-path:inset(0);overflow-y:auto;overscroll-behavior:contain;background:var(--red)}
+ #nav.open::before{content:"";position:fixed;inset:0;width:95vw;background:url(art/texture.jpg) 0 0/222px 222px;opacity:.2;mix-blend-mode:multiply;pointer-events:none}
+ #nav.open .cliff,#nav.open .menu{visibility:visible}
+ #nav.open .stage{width:95vw;background:linear-gradient(transparent 1100px,#000 1100px)}
+ #nav.open .cliff{width:95vw;height:1384px}
+ .menu>li>a,.menu>li>button{font-size:28px;min-height:44px}
+ .menu{gap:6px;width:180px}
+ .book{cursor:pointer}
+ #fab{display:flex;position:fixed;top:12px;left:12px;z-index:19;width:52px;height:52px;border-radius:50%;background:#000;border:0;align-items:center;justify-content:center;cursor:pointer;
+  opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .2s,transform .2s}
+ #fab i{width:18px;height:18px;border-radius:50%;background:#fff}
+ #fab.on{opacity:1;transform:none;pointer-events:auto}
+ #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:18}
+ #scrim.on{opacity:1;pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="band" id="band" aria-hidden="true"></div>
+<div id="scrim" aria-hidden="true"></div>
+<button id="fab" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><i></i></button>
+
+<nav id="nav" aria-label="Principal">
+ <div class="stage">
+  <img class="cliff" src="art/nav.svg" alt="" width="360" height="1384">
+  <a class="book" id="book" href="#inicio" aria-label="Amanecer en el abismo, de Isaac Vidal: inicio">
+   <img class="bd" src="art/dot.svg" alt="">
+   <img class="bc" src="art/book-cliff.svg" alt="">
+   <img class="bs" src="art/static.webp" alt="">
+   <img class="bn" src="art/book-name.svg" alt="">
+  </a>
+  <ul class="menu" id="menu"></ul>
+ </div>
+</nav>
+
+<main>
+ <div class="wrap">
+  <header class="hero"><p class="k" id="kick" hidden></p><h1 id="ttl">Una historia de resiliencia narrada en primera persona desde prisión.</h1></header>
+  <div class="col" id="view"><div class="grid"><div class="load"></div><div class="load"></div></div></div>
+ </div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),nav=$('nav'),menu=$('menu'),view=$('view'),ttl=$('ttl'),kick=$('kick'),fab=$('fab'),scrim=$('scrim'),book=$('book');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+const BOOK='https://bit.ly/amanecerenelabismo';
+const HERO='Una historia de resiliencia narrada en primera persona desde prisión.';
+const mobile=()=>matchMedia('(max-width:760px)').matches;
+let C=null,S=[],relOpen=false,cur='inicio';
+const date=s=>`${s.d} ${MES[s.m-1]} ${s.y}`;
+const card=s=>`<a class="card" href="#relato-${esc(s.slug)}"><div class="pic">${s.art||s.img?`<img loading="lazy" src="${esc(s.art||s.img)}" alt="">`:''}</div><div class="meta"><small>Capítulo ${s.n} · ${date(s)}</small><b>${esc(s.t)}</b></div></a>`;
+
+function drawMenu(){
+ const st=cur.startsWith('relato-'),A=k=>cur===k?' aria-current="page"':'';
+ menu.innerHTML=`<li><a href="#inicio"${A('inicio')}>Inicio</a></li>
+ <li><a href="${BOOK}" rel="noopener">El libro <span class="ext" aria-label="(abre Amazon)">↗</span></a></li>
+ <li><button id="relb" aria-expanded="${relOpen}" aria-controls="sub"${cur==='relatos'||st?' aria-current="page"':''}>Los relatos <span class="chev" aria-hidden="true">⌄</span></button>
+  <ul class="sub${relOpen?' open':''}" id="sub"><li><a class="all" href="#relatos"${A('relatos')}>Ver los ${S.length||71} relatos →</a></li>${S.map(s=>`<li><a href="#relato-${esc(s.slug)}"${A('relato-'+s.slug)}><small>${s.n}</small>${esc(s.t)}</a></li>`).join('')}</ul></li>
+ <li><a href="#bio"${A('bio')}>Bio</a></li>
+ <li><a href="#sentencia"${A('sentencia')}>La sentencia</a></li>
+ <li><a href="#contacto"${A('contacto')}>Contacto</a></li>
+ <li><a href="http://feeds.feedburner.com/AmanecerEnElAbismo" rel="noopener">Suscríbete <span class="ext" aria-label="(abre el feed RSS)">↗</span></a></li>`;
+ const c=menu.querySelector('.sub [aria-current]'),sub=$('sub');if(c&&relOpen)sub.scrollTop=c.offsetTop-sub.clientHeight/2;
+}
+
+function head(t,k){ttl.textContent=t;kick.hidden=!k;kick.textContent=k||'';document.title=(t===HERO?'Amanecer en el abismo':t)+' · Amanecer en el abismo'}
+
+function render(){
+ const h=(location.hash||'#inicio').slice(1);
+ cur=['inicio','relatos','bio','sentencia','contacto'].includes(h)||(h.startsWith('relato-')&&S.some(s=>'relato-'+s.slug===h))?h:'inicio';
+ if(!mobile()&&(cur==='relatos'||cur.startsWith('relato-')))relOpen=true;
+ drawMenu();
+ fitBand();
+ if(!C)return;
+ if(cur==='inicio'){head(HERO);view.innerHTML=`<div class="grid">${S.slice(0,6).map(card).join('')}</div><div class="more"><a class="btn" href="#relatos">Ver los ${S.length} relatos</a></div>`}
+ else if(cur==='relatos'){head('Los relatos',`${S.length} capítulos · 2018–2021`);
+  const ys=[...new Set(S.map(s=>s.y))];view.innerHTML=ys.map(y=>`<h2 class="year">${y}</h2><div class="grid">${S.filter(s=>s.y===y).map(card).join('')}</div>`).join('')}
+ else if(cur==='bio'){head('Isaac Vidal','Bio');view.innerHTML=`<article class="art body">${C.pages.bio}</article>`}
+ else if(cur==='sentencia'){head('La opinión de mis abogados','La sentencia');view.innerHTML=`<article class="art body">${C.pages.sentencia}</article>`}
+ else if(cur==='contacto'){head('Puedes contactarme a través de este formulario','Contacto');view.innerHTML=`<article class="art"><form id="cf" novalidate>
+  <div class="two"><label for="fn">Nombre<input id="fn" name="given-name" autocomplete="given-name" required></label><label for="ln">Apellidos<input id="ln" name="family-name" autocomplete="family-name" required></label></div>
+  <label for="em">Email<input id="em" name="email" type="email" autocomplete="email" required></label>
+  <label for="ms">Mensaje<textarea id="ms" name="message"></textarea></label>
+  <div><button class="btn" type="submit">Enviar mensaje</button></div><p id="fmsg" role="status"></p></form>
+  <p class="note">Prototipo: el formulario todavía no envía mensajes.</p></article>`;
+  const f=$('cf');f.addEventListener('submit',e=>{e.preventDefault();const m=$('fmsg');
+   if(!f.checkValidity()){m.textContent='Falta algún dato: escribe tu nombre, apellidos y un email válido.';return}
+   m.textContent='Gracias. En el sitio final este mensaje llegará al autor; en este prototipo no se envía.';f.reset()})}
+ else{const i=S.findIndex(s=>'relato-'+s.slug===cur),s=S[i],p=S[i-1],n=S[i+1];
+  head(s.t,`Capítulo ${s.n} · ${date(s)}`);
+  view.innerHTML=`<article class="art">${s.art||s.img?`<div class="pic"><img src="${esc(s.art||s.img)}" alt=""></div>`:''}<div class="body">${s.html}</div></article>
+  <nav class="pager" aria-label="Capítulos">${p?`<a href="#relato-${esc(p.slug)}"><small>← Capítulo ${p.n}</small><b>${esc(p.t)}</b></a>`:''}${n?`<a class="nx" href="#relato-${esc(n.slug)}"><small>Capítulo ${n.n} →</small><b>${esc(n.t)}</b></a>`:''}</nav>`}
+ fitBand();
+}
+
+function fitBand(){const b=$('band'),hb=document.querySelector('.hero').getBoundingClientRect().bottom+scrollY;
+ b.style.height=(mobile()?(cur==='inicio'?494:hb+16):Math.max(400,hb))+'px';
+ document.querySelector('.col').style.marginTop=(parseFloat(b.style.height)-hb+(mobile()?56:47))+'px'}
+function setOpen(o,kb){
+ if(!mobile())return;
+ nav.classList.toggle('open',o);scrim.classList.toggle('on',o);
+ fab.setAttribute('aria-expanded',o);book.setAttribute('aria-expanded',o);
+ document.body.style.overflow=o?'hidden':'';
+ if(o){nav.scrollTop=0;if(kb)setTimeout(()=>menu.querySelector('a')?.focus(),80)}
+ onScroll();
+}
+book.addEventListener('click',e=>{if(!mobile())return;if(!nav.classList.contains('open')){e.preventDefault();setOpen(true,e.detail===0)}else setOpen(false)});
+fab.addEventListener('click',e=>setOpen(true,e.detail===0));
+scrim.addEventListener('click',()=>setOpen(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);fab.focus()}});
+menu.addEventListener('click',e=>{
+ if(e.target.closest('#relb')){relOpen=!relOpen;$('sub').classList.toggle('open',relOpen);$('relb').setAttribute('aria-expanded',relOpen);return}
+ if(e.target.closest('a'))setOpen(false);
+});
+function onScroll(){fab.classList.toggle('on',mobile()&&scrollY>260&&!nav.classList.contains('open'))}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{if(!mobile())setOpen(false);onScroll();fitBand()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+book.setAttribute('aria-controls','nav');
+render();
+fetch('content.json').then(r=>r.json()).then(d=>{C=d;S=d.stories;render()}).catch(()=>{view.innerHTML='<p>No se pudieron cargar los relatos. Recarga la página para intentarlo de nuevo.</p>'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

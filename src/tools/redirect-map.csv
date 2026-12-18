@@ -1,0 +1,104 @@
+old_url,new_path,action,type,note
+https://www.amanecerenelabismo.com/,/,keep,Home,Same path
+https://www.amanecerenelabismo.com/home,/,301,Home duplicate,Squarespace alias of the homepage
+https://www.amanecerenelabismo.com/relatos,/relatos/,keep,Story index,Must be a real page listing all 71 stories with plain links
+https://www.amanecerenelabismo.com/relatos/el-preso-numero-007,/relatos/el-preso-numero-007/,keep,Story 1,El preso número 007
+https://www.amanecerenelabismo.com/relatos/me-sobran-los-motivos,/relatos/me-sobran-los-motivos/,keep,Story 2,Me sobran los motivos
+https://www.amanecerenelabismo.com/relatos/la-buena-lucha,/relatos/la-buena-lucha/,keep,Story 3,La buena lucha
+https://www.amanecerenelabismo.com/relatos/el-rinoceronte-atrapado,/relatos/el-rinoceronte-atrapado/,keep,Story 4,El rinoceronte atrapado
+https://www.amanecerenelabismo.com/relatos/avituallamiento-emocional-en-la-adversidad,/relatos/avituallamiento-emocional-en-la-adversidad/,keep,Story 5,Avituallamiento emocional en la adversidad
+https://www.amanecerenelabismo.com/relatos/mas-de-7500-vueltas,/relatos/mas-de-7500-vueltas/,keep,Story 6,Más de 7.500 vueltas
+https://www.amanecerenelabismo.com/relatos/estas-justo-a-tiempo,/relatos/estas-justo-a-tiempo/,keep,Story 7,Estás justo a tiempo
+https://www.amanecerenelabismo.com/relatos/mis-9-deseos-para-ti-en-esta-navidad-desde-el-abismo,/relatos/mis-9-deseos-para-ti-en-esta-navidad-desde-el-abismo/,keep,Story 8,Mis 9 deseos para ti en esta Navidad desde el Abismo
+https://www.amanecerenelabismo.com/relatos/creatividad-taleguera-para-vencer,/relatos/creatividad-taleguera-para-vencer/,keep,Story 9,Creatividad “taleguera” para vencer
+https://www.amanecerenelabismo.com/relatos/actitud-combativa-y-una-carta-de-amor,/relatos/actitud-combativa-y-una-carta-de-amor/,keep,Story 10,Actitud combativa y una carta de amor
+https://www.amanecerenelabismo.com/relatos/el-rostro-del-coraje,/relatos/el-rostro-del-coraje/,keep,Story 11,El rostro del coraje
+https://www.amanecerenelabismo.com/relatos/ponte-guapo-en-la-adversidad,/relatos/ponte-guapo-en-la-adversidad/,keep,Story 12,Ponte guap@ en la adversidad
+https://www.amanecerenelabismo.com/relatos/desintoxicacion-digital-forzada-y-bendita,/relatos/desintoxicacion-digital-forzada-y-bendita/,keep,Story 13,Desintoxicación digital forzada y bendita
+https://www.amanecerenelabismo.com/relatos/profesor-en-prision-dont-stop-me-now,/relatos/profesor-en-prision-dont-stop-me-now/,keep,Story 14,Profesor en prisión: Don't stop me now
+https://www.amanecerenelabismo.com/relatos/la-imaginacion-un-buffet-libre-ante-la-adversidad,/relatos/la-imaginacion-un-buffet-libre-ante-la-adversidad/,keep,Story 15,"La imaginación, un buffet libre ante la adversidad"
+https://www.amanecerenelabismo.com/relatos/a-veces-cuando-escribo,/relatos/a-veces-cuando-escribo/,keep,Story 16,"A veces, cuando escribo"
+https://www.amanecerenelabismo.com/relatos/crecer-ayudar-comunicar-y-el-cristo-de-medinaceli,/relatos/crecer-ayudar-comunicar-y-el-cristo-de-medinaceli/,keep,Story 17,"Crecer, ayudar, comunicar y El Cristo de Medinaceli"
+https://www.amanecerenelabismo.com/relatos/cuando-el-desamor-visita-un-a-un-preso,/relatos/cuando-el-desamor-visita-un-a-un-preso/,keep,Story 18,Cuando el desamor visita a un preso
+https://www.amanecerenelabismo.com/relatos/carta-abierta-al-capitan,/relatos/carta-abierta-al-capitan/,keep,Story 19,Carta abierta al Capitán
+https://www.amanecerenelabismo.com/relatos/perspectiva-positiva-y-fuego-cruzado,/relatos/perspectiva-positiva-y-fuego-cruzado/,keep,Story 20,Perspectiva positiva y fuego cruzado
+https://www.amanecerenelabismo.com/relatos/cocoliso-un-talento-por-sorpresa,/relatos/cocoliso-un-talento-por-sorpresa/,keep,Story 21,"Cocoliso, un talento por sorpresa"
+https://www.amanecerenelabismo.com/relatos/flores-en-el-cemento,/relatos/flores-en-el-cemento/,keep,Story 22,Flores en el cemento
+https://www.amanecerenelabismo.com/relatos/comite-de-bienvenida-y-los-superpoderes,/relatos/comite-de-bienvenida-y-los-superpoderes/,keep,Story 23,Comité de bienvenida y los superpoderes
+https://www.amanecerenelabismo.com/relatos/cuestion-de-organizacion,/relatos/cuestion-de-organizacion/,keep,Story 24,Cuestión de organización
+https://www.amanecerenelabismo.com/relatos/el-plan-b,/relatos/el-plan-b/,keep,Story 25,El Plan B
+https://www.amanecerenelabismo.com/relatos/retiro-e-introspeccion-en-la-celda-9,/relatos/retiro-e-introspeccion-en-la-celda-9/,keep,Story 26,Retiro e introspección en la Celda 9
+https://www.amanecerenelabismo.com/relatos/libros-como-puentes-primera-seleccion,/relatos/libros-como-puentes-primera-seleccion/,keep,Story 27,Libros como puentes. Primera selección.
+https://www.amanecerenelabismo.com/relatos/mi-buda-en-el-talego,/relatos/mi-buda-en-el-talego/,keep,Story 28,Mi buda en el talego
+https://www.amanecerenelabismo.com/relatos/storytelling-en-la-adversidad,/relatos/storytelling-en-la-adversidad/,keep,Story 29,Storytelling en la adversidad
+https://www.amanecerenelabismo.com/relatos/mar-golpeando-el-muro,/relatos/mar-golpeando-el-muro/,keep,Story 30,Mar golpeando el muro
+https://www.amanecerenelabismo.com/relatos/balance-de-mi-primer-ano-en-prision,/relatos/balance-de-mi-primer-ano-en-prision/,keep,Story 31,Balance de mi primer año en prisión
+https://www.amanecerenelabismo.com/relatos/borron-y-cuenta-nueva,/relatos/borron-y-cuenta-nueva/,keep,Story 32,Borrón y cuenta nueva
+https://www.amanecerenelabismo.com/relatos/24-horas-con-el-preso-2018387007-en-un-dia-ordinario,/relatos/24-horas-con-el-preso-2018387007-en-un-dia-ordinario/,keep,Story 33,24 horas con el preso 2018387007 en un día ordinario
+https://www.amanecerenelabismo.com/relatos/el-baron-munchausen,/relatos/el-baron-munchausen/,keep,Story 34,El Barón Munchausen
+https://www.amanecerenelabismo.com/relatos/final-de-temporada,/relatos/final-de-temporada/,keep,Story 35,Final de temporada
+https://www.amanecerenelabismo.com/relatos/vacaciones-en-el-hotel-rejas,/relatos/vacaciones-en-el-hotel-rejas/,keep,Story 36,Vacaciones en el Hotel Rejas
+https://www.amanecerenelabismo.com/relatos/el-boludo,/relatos/el-boludo/,keep,Story 37,El boludo
+https://www.amanecerenelabismo.com/relatos/el-mundo-de-ahi-fuera,/relatos/el-mundo-de-ahi-fuera/,keep,Story 38,El mundo de ahí fuera
+https://www.amanecerenelabismo.com/relatos/un-hacker-sin-vocacion,/relatos/un-hacker-sin-vocacion/,keep,Story 39,Un hacker sin vocación
+https://www.amanecerenelabismo.com/relatos/mi-plan-en-el-abismo,/relatos/mi-plan-en-el-abismo/,keep,Story 40,Mi plan en el abismo
+https://www.amanecerenelabismo.com/relatos/goles-en-la-carcel,/relatos/goles-en-la-carcel/,keep,Story 41,Goles en la cárcel
+https://www.amanecerenelabismo.com/relatos/mirada-larga-paso-corto,/relatos/mirada-larga-paso-corto/,keep,Story 42,"Mirada larga, paso corto"
+https://www.amanecerenelabismo.com/relatos/nada-en-nadalandia,/relatos/nada-en-nadalandia/,keep,Story 43,Nada en Nadalandia
+https://www.amanecerenelabismo.com/relatos/7-actos-para-un-juramento-hipocratico-en-la-carcel,/relatos/7-actos-para-un-juramento-hipocratico-en-la-carcel/,keep,Story 44,7 actos para un Juramento hipocrático en la cárcel
+https://www.amanecerenelabismo.com/relatos/mindfulness-en-prision,/relatos/mindfulness-en-prision/,keep,Story 45,Mindfulness en prisión
+https://www.amanecerenelabismo.com/relatos/pencho-en-el-ocaso,/relatos/pencho-en-el-ocaso/,keep,Story 46,Pencho en el ocaso
+https://www.amanecerenelabismo.com/relatos/libros-como-puentes-2,/relatos/libros-como-puentes-2/,keep,Story 47,Libros como puentes 2
+https://www.amanecerenelabismo.com/relatos/un-huerto-en-el-abismo,/relatos/un-huerto-en-el-abismo/,keep,Story 48,Un huerto en el abismo
+https://www.amanecerenelabismo.com/relatos/seminario-amanecer-en-el-abismo,/relatos/seminario-amanecer-en-el-abismo/,keep,Story 49,"Seminario ""Amanecer en el abismo"""
+https://www.amanecerenelabismo.com/relatos/la-prueba-del-algodon,/relatos/la-prueba-del-algodon/,keep,Story 50,La prueba del algodón
+https://www.amanecerenelabismo.com/relatos/feliz-navidad-y-un-poemilla-rebelde,/relatos/feliz-navidad-y-un-poemilla-rebelde/,keep,Story 51,Feliz Navidad y un poemilla rebelde
+https://www.amanecerenelabismo.com/relatos/las-trincheras-de-dios,/relatos/las-trincheras-de-dios/,keep,Story 52,Las trincheras de Dios
+https://www.amanecerenelabismo.com/relatos/un-tetris-de-convivencia,/relatos/un-tetris-de-convivencia/,keep,Story 53,Un tetris de convivencia
+https://www.amanecerenelabismo.com/relatos/breve-historia-de-un-delirio,/relatos/breve-historia-de-un-delirio/,keep,Story 54,Breve historia de un delirio
+https://www.amanecerenelabismo.com/relatos/banda-desorganizada,/relatos/banda-desorganizada/,keep,Story 55,Banda Desorganizada
+https://www.amanecerenelabismo.com/relatos/los-arquetipos-de-jung-y-la-resiliencia,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,keep,Story 56,Los arquetipos de Jung y la Resiliencia
+https://www.amanecerenelabismo.com/relatos/breve-historia-de-un-delirio-ii,/relatos/breve-historia-de-un-delirio-ii/,keep,Story 57,Breve historia de un delirio II
+https://www.amanecerenelabismo.com/relatos/8-ideas-para-el-confinamiento-por-coronavirus-escritas-desde-una-celda,/relatos/8-ideas-para-el-confinamiento-por-coronavirus-escritas-desde-una-celda/,keep,Story 58,8 ideas para el confinamiento por Coronavirus escritas desde una celda
+https://www.amanecerenelabismo.com/relatos/13-mantras-para-superar-la-carcel,/relatos/13-mantras-para-superar-la-carcel/,keep,Story 59,13 Mantras para superar la cárcel
+https://www.amanecerenelabismo.com/relatos/una-vuelta-de-tuerca-coronavirus-en-prision-confinamiento-dentro-del-confinamiento,/relatos/una-vuelta-de-tuerca-coronavirus-en-prision-confinamiento-dentro-del-confinamiento/,keep,Story 60,"Una vuelta de tuerca. Coronavirus en prisión, confinamiento dentro del confinamiento."
+https://www.amanecerenelabismo.com/relatos/desde-una-celda-te-quiero-contar,/relatos/desde-una-celda-te-quiero-contar/,keep,Story 61,Desde una celda te quiero contar
+https://www.amanecerenelabismo.com/relatos/10-libros-sobre-la-carcel-escritos-desde-una-celda,/relatos/10-libros-sobre-la-carcel-escritos-desde-una-celda/,keep,Story 62,10 libros sobre la cárcel escritos desde una celda
+https://www.amanecerenelabismo.com/relatos/clanes-como-viajes,/relatos/clanes-como-viajes/,keep,Story 63,Clanes como viajes
+https://www.amanecerenelabismo.com/relatos/viajar-por-dentro,/relatos/viajar-por-dentro/,keep,Story 64,Viajar por dentro
+https://www.amanecerenelabismo.com/relatos/ensayo-sobre-la-libertad-escrito-en-prision,/relatos/ensayo-sobre-la-libertad-escrito-en-prision/,keep,Story 65,Ensayo sobre la libertad escrito en prisión
+https://www.amanecerenelabismo.com/relatos/y-se-abrieron-las-puertas,/relatos/y-se-abrieron-las-puertas/,keep,Story 66,Y se abrieron las puertas
+https://www.amanecerenelabismo.com/relatos/cuarentena-en-prision,/relatos/cuarentena-en-prision/,keep,Story 67,Cuarentena en prisión
+https://www.amanecerenelabismo.com/relatos/el-cabo-bateria,/relatos/el-cabo-bateria/,keep,Story 68,El cabo batería
+https://www.amanecerenelabismo.com/relatos/ensayo-sobre-el-silencio,/relatos/ensayo-sobre-el-silencio/,keep,Story 69,Ensayo sobre el silencio
+https://www.amanecerenelabismo.com/relatos/running-en-prision,/relatos/running-en-prision/,keep,Story 70,Running en prisión
+https://www.amanecerenelabismo.com/relatos/hasta-siempre,/relatos/hasta-siempre/,keep,Story 71,Hasta Siempre
+https://www.amanecerenelabismo.com/autor,/autor/,keep,Bio,"Menu label ""Bio""; keep the old path"
+https://www.amanecerenelabismo.com/la-opinion-de-mis-abogados,/la-opinion-de-mis-abogados/,keep,La sentencia,"Menu label ""La sentencia""; keep the old path"
+https://www.amanecerenelabismo.com/contacto,/contacto/,keep,Contacto,Form needs a new form service
+https://www.amanecerenelabismo.com/podcasts,/,301,Empty page,No content to keep
+https://www.amanecerenelabismo.com/relatos/tag/hacer,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/humor,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/%23BlackLivesMatter,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/resistencia,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/estrategias,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/principios,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/resiliencia,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/%23BlackOutTuesday,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/autoestima,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/so%C3%B1ar,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/superaci%C3%B3n,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/relatos/tag/ayudar,/relatos/,301,Tag page,Tags are not in the new design
+https://www.amanecerenelabismo.com/cuidador,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/heroe,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/bufn,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/explorador,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/mago,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/rebelde,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/amante,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/sabio,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/creativo,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/ciudadano,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/soberano,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/inocente,/relatos/los-arquetipos-de-jung-y-la-resiliencia/,301,Archetype slideshow,Hidden page; send to the archetypes story
+https://www.amanecerenelabismo.com/relatos?format=rss,/relatos/feed.xml,feed,RSS feed,Query strings cannot be redirected on a static host: repoint FeedBurner instead
